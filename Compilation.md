@@ -1,0 +1,7 @@
+
+This library uses the AVR STL that was ported by Andy Brown. You can get information about it [here](http://andybrown.me.uk/wk/2011/01/15/the-standard-template-library-stl-for-avr-with-c-streams/). You can download the appropriate version [here](http://andybrown.me.uk/wk/downloads/).
+
+
+> If you want to use the STL from within the popular Arduino IDE then all you need to do is copy all the files in the avr-stl/include directory into the hardware/tools/avr/avr/include subdirectory of the Arduino installation. For example, on my system I would copy all the header files into here: C:Program Files (x86)\arduino-1.0.1\hardware\tools\avr\avr\include.
+
+For me, that means browsing to the OS X Arduino binary, right click, choose "Show package contents" and then browsing to hardware/tools/avr/avr/include.
