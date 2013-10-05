@@ -8,5 +8,5 @@ For me, that means browsing to the OS X Arduino binary, right click, choose "Sho
 
 ## IDE
 
-If you are going to use an UNO or the Ardcore that is based on the UNO, then you can use the current version of the Arduino IDE. If, like me, you're looking for a little more oomph, then you'll want something like a Due and that requires the beta version of 1.5.
+If you are going to use an Uno or the Ardcore that is based on the Uno, then you can use the current version of the Arduino IDE. If, like me, you're looking for a little more oomph, then you'll want something like a Due and that requires the beta version of 1.5.
 
