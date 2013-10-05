@@ -1,4 +1,3 @@
-
 This library uses the AVR STL that was ported by Andy Brown. You can get information about it [here](http://andybrown.me.uk/wk/2011/01/15/the-standard-template-library-stl-for-avr-with-c-streams/). You can download the appropriate version [here](http://andybrown.me.uk/wk/downloads/).
 
 
