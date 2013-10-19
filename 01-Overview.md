@@ -8,7 +8,7 @@ To that end, I've followed a few design principles:
 * **Ease of implementation** - Just because it's C++ doesn't mean is has to be hard. Building a controller out of the pre-build devices should be easy and straightforward.
 * **Separation of concerns** - Each piece of the framework should have a well-defined job and do it well. 
 
-To demonstrate the implementation of these principles, the following code shows how to set up a basic sketch that will create a clock that is slaved to the external clock port and creates a couple of divided trigger signals on the digital outputs. 
+To demonstrate the implementation of these principles, the following code shows how to set up a basic sketch that will create a clock that is slaved to the external clock port and creates a few divided trigger signals on the digital outputs. The code should be fairly easy to follow:
 
 	using namespace nw2s;
 	    
@@ -37,4 +37,4 @@ To demonstrate the implementation of these principles, the following code shows 
 		EventManager::loop();	
 	}
 
-
+To run this code on the nw2s::b hardware, which uses a completely different microprocessor architecture, you simply change the port names to match your configuration, compile, upload, and run. For more specific examples, skip to page 4. For more details on how to get up and running, continue to 
