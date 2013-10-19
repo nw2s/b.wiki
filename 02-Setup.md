@@ -16,7 +16,7 @@ For me, that means browsing to the OS X Arduino binary, right click, choose "Sho
 
 ### Set up codebase
 
-You can download the most recent release from [the releases folder](https://github.com/nw2s/b/releases). Unzip it and put it in a convenient location. Use the root as your IDE's sketchbook directory for easy access. 
+You can download the most recent release from [the releases folder](https://github.com/nw2s/b/releases). Unzip it and put it in a convenient location. Use the root as your IDE's sketchbook directory for easy access (In the Preferences menu). 
 
 ### Getting Started
 
