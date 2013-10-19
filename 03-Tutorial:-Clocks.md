@@ -1,10 +1,14 @@
 This tutorial sets up a bunch of weird clock divisions/triggers on the Ardcore expansion's digital outputs. The complete tutorial can be downloaded from [git](https://github.com/nw2s/b/blob/master/sketches/nw2s/ArdcoreDemoTriggers/ArdcoreDemoTriggers.ino).
 
+### Event Manager
+
 The first thing that every nw2s::b sketch needs is an EventManager. 
 
 	EventManager::initialize();
 
 The `EventManager` is the source of timing for all devices and encapsulates a lot of the orchestration code that is generally placed in the `loop()` portion of other sketches. This keeps your code clean and focused only on what you want to do - control modular synthesizers. 
+
+### Clock
 
 We will now create a clock and attach the clock to the event manager. 
 
@@ -14,8 +18,11 @@ A clock takes timing signals from the event manager and converts those into regu
 
 This specifc clock `democlock` is a fixed tempo clock running at 75 BPM with 16 beats per phrase. The beats per phrase value is only used to drive the timing display on the nw2s::b hardware. It does nothing on the Ardcore device. 
 
+There are two other clocks currently available:
 
+	Clock* democlock = VariableClock::create(25, 125, ARDCORE_IN_A0, 16);
 
+The variable
 
 
 
