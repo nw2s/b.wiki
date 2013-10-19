@@ -24,7 +24,7 @@ Another clock is the variable clock:
 
 	Clock* democlock = VariableClock::create(25, 125, ARDCORE_IN_A0, 16);
 
-The variable clock operates over a range of tempos specified by a minimum and maximum whose value is set by a CV input. In this case, we've specifed that we want to be able to adjust the tempo from 25 to 125 BPM and whose value is set by the Ardcore's A0 input. If you are using the nw2s::b hardware, then you can replace that value with any of the input names for that device. 
+The variable clock operates over a range of tempos specified by a minimum and maximum whose value is set by a CV input. In this case, we've indicated that we want to be able to adjust the tempo from 25 to 125 BPM using the value set by the Ardcore's A0 input. If you are using the nw2s::b hardware, then you can replace that value with any of the input names for that device. 
 
 ### Slave Clock
 
