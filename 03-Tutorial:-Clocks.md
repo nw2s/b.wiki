@@ -1,4 +1,4 @@
-This tutorial sets up a bunch of weird clock divisions/triggers on the Ardcore expansion's digital outputs. The complete tutorial can be downloaded from git.
+This tutorial sets up a bunch of weird clock divisions/triggers on the Ardcore expansion's digital outputs. The complete tutorial can be downloaded from [git](https://github.com/nw2s/b/blob/master/sketches/nw2s/ArdcoreDemoTriggers/ArdcoreDemoTriggers.ino).
 
 The first thing that every nw2s::b sketch needs is an EventManager. 
 
