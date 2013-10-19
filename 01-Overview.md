@@ -1,4 +1,4 @@
-nw2s::b is a generalized framework and set of tools for controlling modular synthesizers using microcontrollers such as the Arduino. This work is initially based on the Ardcore hardware, but is also developed with an eye to building a more general purpose device with a few more input and outputs.
+nw2s::b is a generalized framework and set of tools for controlling modular synthesizers using microcontrollers such as the Arduino. It is designed to leverage the hardware controller of the same name, but will also run on the Ardcore and its expansion module. 
 
 The goal of the framework is to provide a number of modular building blocks on which you can design custom sequenced and algorithmic compositional tools.
 
