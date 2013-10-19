@@ -13,6 +13,7 @@ The `EventManager` is the source of timing for all devices and encapsulates a lo
 We will now create a clock and attach the clock to the event manager. 
 
 	Clock* democlock = FixedClock::create(75, 16);
+	EventManager::registerdevice(democlock);
 
 A clock takes timing signals from the event manager and converts those into regular intervals which you can use to control devices such as sequencers and triggers - devices that want to perform some task on a regular beat. 
 
@@ -23,6 +24,7 @@ This specifc clock `democlock` is a fixed tempo clock running at 75 BPM with 16 
 Another clock is the variable clock:
 
 	Clock* democlock = VariableClock::create(25, 125, ARDCORE_IN_A0, 16);
+	EventManager::registerdevice(democlock);
 
 The variable clock operates over a range of tempos specified by a minimum and maximum whose value is set by a CV input. In this case, we've indicated that we want to be able to adjust the tempo from 25 to 125 BPM using the value set by the Ardcore's A0 input. If you are using the nw2s::b hardware, then you can replace that value with any of the input names for that device. 
 
@@ -31,6 +33,7 @@ The variable clock operates over a range of tempos specified by a minimum and ma
 The final clock is the Slave Clock. It will follow the rising signal on a digital input of the device and calculate the tempo.
 
 	Clock* democlock = SlaveClock::create(ARDCORE_CLOCK_IN, 16);
+	EventManager::registerdevice(democlock);
 
 As with the earlier examples, the parameters to the clock factory method should be reasonably straightforward. This clock will use the Ardcore CLK input and have 16 beats per phrase. 
 
@@ -52,6 +55,13 @@ Note that it's perfectly reasonable to run multiple clocks at the same time on d
 	Clock* clock2 = FixedClock::create(75, 16);
 	Clock* clock3 = VariableClock::create(25, 125, DUE_IN_A0, 16);
 
+	EventManager::registerdevice(clock1);
+	EventManager::registerdevice(clock2);
+	EventManager::registerdevice(clock3);
+
+
 ## Triggers
+
+Now that we understand the Event Manager and the clocks that are available, let's hook something up to a clock and make something happen. Any beat-based device may be connected to a clock. The simplest beat-based device is a trigger.
 
 
