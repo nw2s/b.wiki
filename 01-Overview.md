@@ -37,4 +37,4 @@ To demonstrate the implementation of these principles, the following code shows 
 		EventManager::loop();	
 	}
 
-To run this code on the nw2s::b hardware, which uses a completely different microprocessor architecture, you simply change the port names to match your configuration, compile, upload, and run. For more specific examples, skip to [Tutorial](https://github.com/nw2s/b/wiki/03-Tutorial-Basics). For more details on how to get up and running, continue to [Setup](https://github.com/nw2s/b/wiki/02-Setup)
+To run this code on the nw2s::b hardware, which uses a completely different microprocessor architecture, you simply change the port names to match your configuration, compile, upload, and run. For more specific examples, skip to [Tutorial](https://github.com/nw2s/b/wiki/03-Tutorial:-Clocks). For more details on how to get up and running, continue to [Setup](https://github.com/nw2s/b/wiki/02-Setup)
