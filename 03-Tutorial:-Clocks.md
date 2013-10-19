@@ -18,14 +18,26 @@ A clock takes timing signals from the event manager and converts those into regu
 
 This specifc clock `democlock` is a fixed tempo clock running at 75 BPM with 16 beats per phrase. The beats per phrase value is only used to drive the timing display on the nw2s::b hardware. It does nothing on the Ardcore device. 
 
-There are two other clocks currently available:
+### Variable Clock
+
+Another clock is the variable clock:
 
 	Clock* democlock = VariableClock::create(25, 125, ARDCORE_IN_A0, 16);
 
-The variable
+The variable clock operates over a range of tempos specified by a minimum and maximum whose value is set by a CV input. In this case, we've specifed that we want to be able to adjust the tempo from 25 to 125 BPM and whose value is set by the Ardcore's A0 input. If you are using the nw2s::b hardware, then you can replace that value with any of the input names for that device. 
 
+### Slave Clock
 
+The final clock is the Slave Clock. It will follow the rising signal on a digital input of the device. 
 
+There are some limiations to the slave clock: 
+
+* On the Ardcore, the only interrupt driven input is labled CLK, you must use this input, and technically, the input parameter does nothing on the AVR devices. You may use any digital input on the SAM-based devices. 
+* The slave clock is meant to chase a reasonably stable signal. It's not meant to be able to adjust to a wildly frequency modulated clock signal. Keep your expectations in check!
+* The slave clock will not calculate a tempo until it's received at least two rising edges of a clock signal.
+* If the input signal stops, then the clock will continue with the last tempo that was calculated.
+
+Technically, you could use the slave clock as a tap-tempo clock if you have something that will convert taps to rising-edge clock signals. 
 
 
 There are a number of clocks available to run the triggers which this sketch is meant to illustrate.
