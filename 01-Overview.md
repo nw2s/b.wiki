@@ -8,3 +8,33 @@ To that end, I've followed a few design principles:
 * **Ease of implementation** - Just because it's C++ doesn't mean is has to be hard. Building a controller out of the pre-build devices should be easy and straightforward.
 * **Separation of concerns** - Each piece of the framework should have a well-defined job and do it well. 
 
+To demonstrate the implementation of these principles, the following code shows how to set up a basic sketch that will create a clock that is slaved to the external clock port and creates a couple of divided trigger signals on the digital outputs. 
+
+	using namespace nw2s;
+	    
+	void setup() 
+	{
+		EventManager::initialize();
+		/* Clock slaving to the Ardcore clock input */
+		Clock* democlock = SlaveClock::create(ARDCORE_CLOCK_IN, 16);
+	
+		/* Register the clock with the EventManager */
+		EventManager::registerdevice(democlock);
+	
+		Trigger* trigger0 = Trigger::create(ARDCORE_OUT_EX_D0, DIV_QUARTER);
+		democlock->registerdevice(trigger0);
+	
+		Trigger* trigger5 = Trigger::create(ARDCORE_OUT_EX_D5, DIV_WHOLE);
+		democlock->registerdevice(trigger5);
+	
+		Trigger* trigger6 = Trigger::create(ARDCORE_OUT_EX_D6, DIV_EIGHTH_TRIPLET);
+		democlock->registerdevice(trigger6);
+	
+	}
+
+	void loop() 
+	{
+		EventManager::loop();	
+	}
+
+
