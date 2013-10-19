@@ -1,6 +1,6 @@
 This tutorial sets up a bunch of weird clock divisions/triggers on the Ardcore expansion's digital outputs. The complete tutorial can be downloaded from [git](https://github.com/nw2s/b/blob/master/sketches/nw2s/ArdcoreDemoTriggers/ArdcoreDemoTriggers.ino).
 
-### Event Manager
+## Event Manager
 
 The first thing that every nw2s::b sketch needs is an EventManager. 
 
@@ -8,7 +8,7 @@ The first thing that every nw2s::b sketch needs is an EventManager.
 
 The `EventManager` is the source of timing for all devices and encapsulates a lot of the orchestration code that is generally placed in the `loop()` portion of other sketches. This keeps your code clean and focused only on what you want to do - control modular synthesizers. 
 
-### Clock
+## Clocks
 
 We will now create a clock and attach the clock to the event manager. 
 
@@ -28,28 +28,30 @@ The variable clock operates over a range of tempos specified by a minimum and ma
 
 ### Slave Clock
 
-The final clock is the Slave Clock. It will follow the rising signal on a digital input of the device. 
+The final clock is the Slave Clock. It will follow the rising signal on a digital input of the device and calculate the tempo.
+
+	Clock* democlock = SlaveClock::create(ARDCORE_CLOCK_IN, 16);
+
+As with the earlier examples, the parameters to the clock factory method should be reasonably straightforward. This clock will use the Ardcore CLK input and have 16 beats per phrase. 
 
 There are some limiations to the slave clock: 
 
-* On the Ardcore, the only interrupt driven input is labled CLK, you must use this input, and technically, the input parameter does nothing on the AVR devices. You may use any digital input on the SAM-based devices. 
 * The slave clock is meant to chase a reasonably stable signal. It's not meant to be able to adjust to a wildly frequency modulated clock signal. Keep your expectations in check!
+* On the Ardcore, the only interrupt driven input is labled CLK, you must use this input, and technically, the input parameter does nothing on the AVR devices. You may use any digital input on the SAM-based devices. 
+* Only one slave clock may be used at a time due to the static nature of the microcontroller interrupts. 
 * The slave clock will not calculate a tempo until it's received at least two rising edges of a clock signal.
 * If the input signal stops, then the clock will continue with the last tempo that was calculated.
 
 Technically, you could use the slave clock as a tap-tempo clock if you have something that will convert taps to rising-edge clock signals. 
 
-
-There are a number of clocks available to run the triggers which this sketch is meant to illustrate.
-Simply uncomment the one you'd like to test. 
-
-The EventManager is the top-level object that is what makes things happen. To the event manager, you
-attach time based devices such as clocks, random CV generators, and so forth. 
-	
-In this case, we're attaching a clock. Clocks in turn generate beats and to them, you attach
-beat-based devices such as triggers and sequencers. 
-
-
-
+### More Clocks
 
 Note that it's perfectly reasonable to run multiple clocks at the same time on different tempos.
+
+	Clock* clock1 = FixedClock::create(120, 16);
+	Clock* clock2 = FixedClock::create(75, 16);
+	Clock* clock3 = VariableClock::create(25, 125, DUE_IN_A0, 16);
+
+## Triggers
+
+
