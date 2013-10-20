@@ -62,6 +62,30 @@ Note that it's perfectly reasonable to run multiple clocks at the same time on d
 
 ## Triggers
 
-Now that we understand the Event Manager and the clocks that are available, let's hook something up to a clock and make something happen. Any beat-based device may be connected to a clock. The simplest beat-based device is a trigger.
+Now that we understand the Event Manager and the clocks that are available, let's hook something up to a clock and make it do some work. Any beat-based device may be connected to a clock. The simplest beat-based device is a trigger.
+
+	Trigger* trigger0 = Trigger::create(ARDCORE_OUT_EX_D0, DIV_QUARTER);
+	democlock->registerdevice(trigger0);
+
+The trigger is simply a device that regularly pulses a digital output on a given clock division. This clock pulses out quarter notes (1:1 with the tempo) on the D0 output pin of the Ardcore Expander. 
+
+You can set up a few triggers to have your own custom clock divider like so:
+
+	Trigger* trigger1 = Trigger::create(ARDCORE_OUT_EX_D1, DIV_HALF);
+	democlock->registerdevice(trigger1);
+	
+	Trigger* trigger2 = Trigger::create(ARDCORE_OUT_EX_D2, DIV_EIGHTH_DOT);
+	democlock->registerdevice(trigger2);
+	
+	Trigger* trigger3 = Trigger::create(ARDCORE_OUT_EX_D3, DIV_QUARTER_TRIPLET);
+	democlock->registerdevice(trigger3);
+	
+	Trigger* trigger4 = Trigger::create(ARDCORE_OUT_EX_D4, DIV_SIXTEENTH);
+	democlock->registerdevice(trigger4);
+
+
+For more information about some of the values used in the tutorial like the clock divisions and the I/O names, see [Constants](https://github.com/nw2s/b/wiki/99-Reference:-Constants).
+
+If you are ready to move on to some more devices, then go to [Sequences](https://github.com/nw2s/b/wiki/04-Tutorial:-Sequences)
 
 
