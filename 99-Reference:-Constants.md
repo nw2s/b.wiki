@@ -1,4 +1,6 @@
-## Clock Divisions
+## Rhythms and Patterns
+
+### Clock Divisions
 
 Note that the quarter not is always 1:1 with the clock tempo and all other clock divisions/multiples are relative to that. 
 
@@ -19,3 +21,12 @@ Note that the quarter not is always 1:1 with the clock tempo and all other clock
 * DIV_THIRTYSECOND_TRIPLET
 
 
+## Notes and Scales
+
+### Scale Types
+
+* MAJOR
+* MINOR
+* CHROMATIC
+
+###
