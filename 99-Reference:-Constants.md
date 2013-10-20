@@ -49,3 +49,39 @@ Note that the quarter not is always 1:1 with the clock tempo and all other clock
 * B_FLAT
 * B
 
+## Input and Output
+
+### AVR Analog In
+
+* ARDCORE_IN_A0
+* ARDCORE_IN_A1
+* ARDCORE_IN_A2
+* ARDCORE_IN_A3
+* ARDCORE_IN_A4
+* ARDCORE_IN_A5
+
+### AVR Analog Out
+
+* ARDCORE_DAC
+
+### AVR Digital In
+
+* ARDCORE_CLOCK_IN
+
+### AVR Digital Out
+
+* ARDCORE_OUT_D0
+* ARDCORE_OUT_D1
+* ARDCORE_OUT_EX_D0
+* ARDCORE_OUT_EX_D1
+* ARDCORE_OUT_EX_D2
+* ARDCORE_OUT_EX_D3
+* ARDCORE_OUT_EX_D4
+* ARDCORE_OUT_EX_D5
+* ARDCORE_OUT_EX_D6
+* ARDCORE_OUT_EX_D7
+* ARDCORE_OUT_PIN_13
+
+
+
+
