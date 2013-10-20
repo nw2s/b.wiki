@@ -51,7 +51,7 @@ Note that the quarter not is always 1:1 with the clock tempo and all other clock
 
 ## Input and Output
 
-### AVR Analog In
+### Ardcore Analog In
 
 * ARDCORE_IN_A0
 * ARDCORE_IN_A1
@@ -60,15 +60,15 @@ Note that the quarter not is always 1:1 with the clock tempo and all other clock
 * ARDCORE_IN_A4
 * ARDCORE_IN_A5
 
-### AVR Analog Out
+### Ardcore Analog Out
 
 * ARDCORE_DAC
 
-### AVR Digital In
+### Ardcore Digital In
 
 * ARDCORE_CLOCK_IN
 
-### AVR Digital Out
+### Ardcore Digital Out
 
 * ARDCORE_OUT_D0
 * ARDCORE_OUT_D1
@@ -82,6 +82,56 @@ Note that the quarter not is always 1:1 with the clock tempo and all other clock
 * ARDCORE_OUT_EX_D7
 * ARDCORE_OUT_PIN_13
 
+### nw2s::b Analog In
 
+* DUE_IN_A00
+* DUE_IN_A01
+* DUE_IN_A02
+* DUE_IN_A03
+* DUE_IN_A04
+* DUE_IN_A05
+* DUE_IN_A06
+* DUE_IN_A07
+* DUE_IN_A08
+* DUE_IN_A09
+* DUE_IN_A10
+* DUE_IN_A11
+
+
+### nw2s::b Analog Out
+
+* DUE_SPI_4822_00
+* DUE_SPI_4822_01
+* DUE_SPI_4822_02
+* DUE_SPI_4822_03
+* DUE_SPI_4822_04
+* DUE_SPI_4822_05
+* DUE_SPI_4822_06
+* DUE_SPI_4822_07
+* DUE_SPI_4822_08
+* DUE_SPI_4822_09
+* DUE_SPI_4822_10
+* DUE_SPI_4822_11
+* DUE_SPI_4822_12
+* DUE_SPI_4822_13
+* DUE_SPI_4822_14
+* DUE_SPI_4822_15
+
+### nw2s::b Digital In
+
+* DUE_IN_D0
+* DUE_IN_D1
+* DUE_IN_D2
+
+### nw2s::b Digital Out
+
+* DUE_OUT_D0
+* DUE_OUT_D1
+* DUE_OUT_D2
+* DUE_OUT_D3
+* DUE_OUT_D4
+* DUE_OUT_D5
+* DUE_OUT_D6
+* DUE_OUT_D7
 
 
