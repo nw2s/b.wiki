@@ -1,3 +1,5 @@
+The source for this demo can be downloaded [here](https://github.com/nw2s/b/blob/master/sketches/nw2s/ArdcoreDemoSequence/ArdcoreDemoSequence.ino).
+
 When you want to play a sequence of notes... you use a sequence. A `NoteSequence` to be exact. I apologize ahead of time, but this will be the first tutorial where a bit of C++ knowledge will help keep you from getting completely confused. Otherwise, just focus on the bigger picture and don't worry about the syntax details. 
 
 ### Notation
@@ -21,6 +23,8 @@ A modular synth operates on control voltages of 0-5V representing a total of 4 c
 
 As you can see, you can represent an arbitrarily long sequence of notes as an array. This one is 34 notes long and wanders around, slowly arpeggiating upwards from `{0,1}` to `{5,1}`.
 
+### Sequencing 
+
 Assuming that makes sense, let's do something a little more useful with it. 
 
 	/* Add the raw array to a vector for easier transport */
@@ -33,7 +37,13 @@ And here's the first side effect of working in C++. Arrays in and of themselves 
 
 With the vector, we can now create our actual sequencer device. The sequencer is created by specifying the sequence of notes, the key, the scale type, the clock division, and the analog out.
 
+Don't forget to attach this beat device to a clock.
+
+	fixedclock->registerdevice(sequence);
+
 When you upload this, the sequencer will immediately begin looping, generating voltages on the output specified. 
+
+If you look at the complete source file, you'll notice that the `fixedclock` is a 16 note per phrase clock and the sequence is a 34 note sequence. What does this mean? This means that the clock itself will reset to beat 0 after 16 ticks, but the sequence will continue and not reset until it reaches the end of 34 ticks. This out-of-phase phrasing may be desired or not. If not, simply limit your sequences to 2, 4, 8, or 16 notes.
 
 
 
