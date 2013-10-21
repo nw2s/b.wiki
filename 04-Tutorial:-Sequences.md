@@ -19,5 +19,17 @@ A modular synth operates on control voltages of 0-5V representing a total of 4 c
 								  {4,1}, {4,3}, {4,5}, {4,1}, {4,3}, {4,5}, {4,1}, {5,1} };
 
 
+As you can see, you can represent an arbitrarily long sequence of notes as an array. This one is 34 notes long and wanders around, slowly arpeggiating upwards from `{0,1}` to `{5,1}`.
+
+Assuming that makes sense, let's do something a little more useful with it. 
+
+	/* Add the raw array to a vector for easier transport */
+	NoteSequenceData* notes = new NoteSequenceData(notelist, notelist + 34);
+
+	/* Build our note-based seuqnce */
+	NoteSequence* sequence = NoteSequence::create(notes, C, MAJOR, DIV_QUARTER, ARDCORE_DAC, false);
+
+And here's the first side effect of working in C++. Arrays in and of themselves are simply pointers to an address in memory, so to pass them around to other methods requires passing other metadata. The `NoteSequenceData` class is an abstraction of the C++ STL `vector` which encapsulates logic to manage lists of data such as a sequence of notes. 
+
 
 
