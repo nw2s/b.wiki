@@ -27,9 +27,11 @@ Assuming that makes sense, let's do something a little more useful with it.
 	NoteSequenceData* notes = new NoteSequenceData(notelist, notelist + 34);
 
 	/* Build our note-based seuqnce */
-	NoteSequence* sequence = NoteSequence::create(notes, C, MAJOR, DIV_QUARTER, ARDCORE_DAC, false);
+	NoteSequence* sequence = NoteSequence::create(notes, C, MAJOR, DIV_QUARTER, ARDCORE_DAC);
 
 And here's the first side effect of working in C++. Arrays in and of themselves are simply pointers to an address in memory, so to pass them around to other methods requires passing other metadata. The `NoteSequenceData` class is an abstraction of the C++ STL `vector` which encapsulates logic to manage lists of data such as a sequence of notes. 
+
+With the vector, we can now create our actual sequencer device. The sequencer is created by specifying the sequence of notes, the key, the scale type, the clock division, the analog out, and a boolean that we'll worry about a little later on. 
 
 
 
