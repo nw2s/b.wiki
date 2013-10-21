@@ -83,4 +83,10 @@ This bit o code sets up yet another output for your sequence. This will generate
 
 What's that? You say you're already using ARDCORE_DAC for the pitch CV? Ah. Yeah, well, there's only one DAC output on the Ardcore. That's one reason I'm working on a prototype box that has more outs. Until then, you'll need to decide whether you want pitch or ADSR. Can't do both. 
 
+### Continuing
 
+Obviously, with the Ardcore, you can only have a single DAC output. This can be a little bit limiting, but with the nw2s::b, you'll be able to have quite a few more sequences all running at the same time. They can be running on the same clock with different clock divisions or even on different clocks running on different tempos. 
+
+Spend some time. Play, make sounds. Then [continue to the next tutorial](https://github.com/nw2s/b/wiki/05-Tutorial:-More-Sequencers) where we'll cover some of the other sequencer types.
+
+If you would like to learn more about the constants used in this tutorial, what they mean, and what some other choices are, then [you can find out more in the appendix](https://github.com/nw2s/b/wiki/99-Reference:-Constants).
