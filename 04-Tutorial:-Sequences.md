@@ -45,5 +45,35 @@ When you upload this, the sequencer will immediately begin looping, generating v
 
 If you look at the complete source file, you'll notice that the `fixedclock` is a 16 note per phrase clock and the sequence is a 34 note sequence. What does this mean? This means that the clock itself will reset to beat 0 after 16 ticks, but the sequence will continue and not reset until it reaches the end of 34 ticks. This out-of-phase phrasing may be desired or not. If not, simply limit your sequences to 2, 4, 8, or 16 notes.
 
+### Bonus
+
+There's an optional boolean parameter on the sequence factory method.
+
+	NoteSequence* sequence = NoteSequence::create(notes, C, MAJOR, DIV_QUARTER, ARDCORE_DAC, true);
+
+It specifies whether or not the sequence should be randomized. When set to true, the notes of the sequence will be played in a random order. The value defaults to false (it will play them in the correct order).
+
+### Additional Parameters
+
+A sequentially changing list of CV pitch values is of limited value by itself. There are a few properties that may also be set that will add additional data or modifications to the sequence.
+
+### Slew
+
+	sequence->setslew(DecaySlew::create(0.90));
+
+There are two slew controllers that will modify the pitch output. The `DecaySlew` uses an exponential decay similar to an RC network to slew the value from one pitch to the next. The input parameter is the time constant. The time constant values can be from 0.99 to 0.10 where the larger values are longer and smaller values are shorter. 
+
+	sequence->setslew(LinearSlew::create(25));
+
+There is also a linear slew which is a simple linear path from one value to the next. The speed parameter is valid from 1 to 99 where smaller values are slower and larger values are faster. 
+
+### Gate
+
+	sequence->setgate(Gate::create(ARDCORE_OUT_D0, 75));
+
+### Envelope
+
+
+
 
 
