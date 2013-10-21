@@ -2,7 +2,7 @@
 
 ### Clock Divisions
 
-Note that the quarter not is always 1:1 with the clock tempo and all other clock divisions/multiples are relative to that. 
+Note that the quarter note is always 1:1 with the clock tempo and all other clock divisions/multiples are relative to that. 
 
 * DIV_WHOLE
 * DIV_HALF
