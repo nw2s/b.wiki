@@ -71,9 +71,16 @@ There is also a linear slew which is a simple linear path from one value to the 
 
 	sequence->setgate(Gate::create(ARDCORE_OUT_D0, 75));
 
+The gate parameter adds another output to your sequence. It uses a digital output to trigger and ADSR, run a VCA directly, or any other use you may have. 
+
+The first parameter is the digital output and the second value is the time in milliseconds that the gate should remain open. 
+
 ### Envelope
 
+	sequence->seteg(ADSR::create(20, 40, 254, 1250, 1200, false, ARDCORE_DAC));
 
+This bit o code sets up yet another output for your sequence. This will generate CV corresponding to an ADSR envelope on the output ARDCORE_DAC.
 
+What's that? You say you're already using ARDCORE_DAC for the pitch CV? Ah. Yeah, well, there's only one DAC output on the Ardcore. That's one reason I'm working on a prototype box that has more outs. Until then, you'll need to decide whether you want pitch or ADSR. Can't do both. 
 
 
