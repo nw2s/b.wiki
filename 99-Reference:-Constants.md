@@ -20,7 +20,7 @@ Note that the quarter note is always 1:1 with the clock tempo and all other cloc
 * DIV_THIRTYSECOND_DOT
 * DIV_THIRTYSECOND_TRIPLET
 
-If you look at the code for these, you see that they are all simply integer constants. I purposefully did not make them typesafe (enums) to give the end user a little more flexibility.
+If you look at the code for these, you see that they are all simply integer constants. I purposefully did not make them typesafe (enums) to give the end user a little more flexibility in defining clock divisions for their sequences.
 
 The value of the integer is simply the decimal fraction (or multiple) of a beat timed to the clock tick. I multiply by 1000 to avoid floating point math and find that effectively having three decimal places of precision is sufficient for millisecond-accurate timing. 
 
