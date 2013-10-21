@@ -4,7 +4,7 @@ When you want to play a sequence of notes... you use a sequence. A `NoteSequence
 
 First, let's talk a little bit about notation. We are specifying the notes of a sequence as a tuple of octave and scale degree. Even though 'degree' may not be the proper musical terminology, that's what we'll use to specify the index of the note within the scale. For major and minor scales, it will make perfect sense.
 
-Here are some examples - though we'll have a better way of describing them a little later.
+Here are some examples - though we'll show a better way of describing them in the next step.
 
     SequenceNote root = { 0, 1 };
     SequenceNote fifth = { 0, 5 };
