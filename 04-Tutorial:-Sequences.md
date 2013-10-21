@@ -6,12 +6,18 @@ First, let's talk a little bit about notation. We are specifying the notes of a 
 
 Here are some examples - though we'll have a better way of describing them a little later.
 
-    ScaleNote root = { 0, 1 };
-    ScaleNote fifth = { 0, 5 };
-    ScaleNote octave = { 1, 1 };
-    ScaleNote highest = { 5, 1 };
+    SequenceNote root = { 0, 1 };
+    SequenceNote fifth = { 0, 5 };
+    SequenceNote octave = { 1, 1 };
+    SequenceNote highest = { 5, 1 };
 
-A modular synth operates on control voltages of 0-5V representing a total of 4 complete octaves and one last note on top. basically C0 through C5. 
+A modular synth operates on control voltages of 0-5V representing a total of 4 complete octaves and one last note on top. basically C0 through C5. Let's build an array of notes that will represent our sequence for the tutorial:
+
+	SequenceNote notelist[34] = { {1,1}, {1,3}, {1,5}, {1,1}, {1,3}, {1,5}, {1,1}, {1,5}, 
+								  {2,1}, {2,3}, {2,5}, {2,1}, {2,3}, {2,5}, {2,1}, {2,5}, 
+								  {3,1}, {3,3}, {3,5}, {3,1}, {3,3}, {3,5}, {3,1}, {3,5}, 
+								  {4,1}, {4,3}, {4,5}, {4,1}, {4,3}, {4,5}, {4,1}, {5,1} };
+
 
 
 
