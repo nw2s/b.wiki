@@ -1,4 +1,6 @@
-The source for this demo can be downloaded [here](https://github.com/nw2s/b/blob/master/sketches/nw2s/ArdcoreDemoSequence/ArdcoreDemoSequence.ino).
+The source for this demo on Ardcore can be downloaded [here](https://github.com/nw2s/b/blob/master/sketches/nw2s/ArdcoreDemoSequence/ArdcoreDemoSequence.ino).
+
+The 'b version [is available as well](https://github.com/nw2s/b/blob/master/sketches/nw2s/bDemoSequence/bDemoSequence.ino). Please note that the 'b version includes both the pitch and envelope CV signals and therefore won't run on the Ardcore.
 
 When you want to play a sequence of notes... you use a sequence. A `NoteSequence` to be exact. I apologize ahead of time, but this will be the first tutorial where a bit of C++ knowledge will help keep you from getting completely confused. Otherwise, just focus on the bigger picture and don't worry about the syntax details. 
 
