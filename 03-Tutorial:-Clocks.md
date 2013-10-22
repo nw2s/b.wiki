@@ -1,5 +1,7 @@
 This tutorial sets up a bunch of weird clock divisions/triggers on the Ardcore expansion's digital outputs. The complete tutorial can be downloaded from [git](https://github.com/nw2s/b/blob/master/sketches/nw2s/ArdcoreDemoTriggers/ArdcoreDemoTriggers.ino).
 
+If you are using the 'b hardware, you can [download this demo](https://github.com/nw2s/b/blob/master/sketches/nw2s/bDemoTriggers/bDemoTriggers.ino) as well.
+
 ## Event Manager
 
 The first thing that every nw2s::b sketch needs is an EventManager. 
@@ -87,5 +89,4 @@ You can set up a few triggers to have your own custom clock divider like so:
 For more information about some of the values used in the tutorial like the clock divisions and the I/O names, see [Constants](https://github.com/nw2s/b/wiki/99-Reference:-Constants).
 
 If you are ready to move on to some more devices, then go to [Sequences](https://github.com/nw2s/b/wiki/04-Tutorial:-Sequences)
-
 
