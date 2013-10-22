@@ -49,6 +49,18 @@ There are some limiations to the slave clock:
 
 Technically, you could use the slave clock as a tap-tempo clock if you have something that will convert taps to rising-edge clock signals. 
 
+### Random Clocks?
+
+Yes, Random Clocks. If you want things to happen randomly in time, then it makes sense that we'd set up a clock that is capable of triggering random time events. 
+
+	Clock* democlock = RandomTempoClock::create(75, 80, 16);
+
+This random clock randomly picks tempos from 75 BPM to 80 BPM with 16 beats per phrase.
+
+Something that's important to remember about this clock is that it does not fire events randomly as if it were emulating a Geiger counter (we'll get to that later). The random clock generates a random tempo value at each beat. The timing of all subdivisions within that beat are consistent with the tempo defined for that beat. Next beat, a new tempo is calculated. Ad nauseum. 
+
+This clock can be subtle or extreme. Picking a min and max tempo one or two BPM either side of your target will generate some human feel, increasing that to 10 or so BPM either side will generate a drunken walk, and far outside that range will create a much more unpredictable randomness that's closer to noise. 
+
 ### More Clocks
 
 Note that it's perfectly reasonable to run multiple clocks at the same time on different tempos.
