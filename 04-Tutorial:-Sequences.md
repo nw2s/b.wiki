@@ -2,7 +2,7 @@ The source for this demo on Ardcore can be downloaded [here](https://github.com/
 
 The 'b version [is available as well](https://github.com/nw2s/b/blob/master/sketches/nw2s/bDemoSequence/bDemoSequence.ino). Please note that the 'b version includes both the pitch and envelope CV signals and therefore won't run on the Ardcore.
 
-When you want to play a sequence of notes... you use a sequence. A `NoteSequence` to be exact. I apologize ahead of time, but this will be the first tutorial where a bit of C++ knowledge will help keep you from getting completely confused. Otherwise, just focus on the bigger picture and don't worry about the syntax details. 
+When you want to play a sequence of notes... you use a sequence. A `NoteSequencer` to be exact. I apologize ahead of time, but this will be the first tutorial where a bit of C++ knowledge will help keep you from getting completely confused. Otherwise, just focus on the bigger picture and don't worry about the syntax details. 
 
 ### Notation
 
@@ -33,7 +33,7 @@ Assuming that makes sense, let's do something a little more useful with it.
 	NoteSequenceData* notes = new NoteSequenceData(notelist, notelist + 34);
 
 	/* Build our note-based seuqnce */
-	NoteSequence* sequence = NoteSequence::create(notes, C, MAJOR, DIV_QUARTER, ARDCORE_DAC);
+	NoteSequencer* sequencer = NoteSequencer::create(notes, C, MAJOR, DIV_QUARTER, ARDCORE_DAC);
 
 And here's the first side effect of working in C++. Arrays in and of themselves are simply pointers to an address in memory, so to pass them around to other methods requires passing other metadata. The `NoteSequenceData` class is an abstraction of the C++ STL `vector` which encapsulates logic to manage lists of data such as a sequence of notes. 
 
@@ -41,7 +41,7 @@ With the vector, we can now create our actual sequencer device. The sequencer is
 
 Don't forget to attach this beat device to a clock.
 
-	fixedclock->registerdevice(sequence);
+	fixedclock->registerdevice(sequencer);
 
 When you upload this, the sequencer will immediately begin looping, generating voltages on the output specified. 
 
@@ -51,7 +51,7 @@ If you look at the complete source file, you'll notice that the `fixedclock` is 
 
 There's an optional boolean parameter on the sequence factory method.
 
-	NoteSequence* sequence = NoteSequence::create(notes, C, MAJOR, DIV_QUARTER, ARDCORE_DAC, true);
+	NoteSequencer* sequencer = NoteSequencer::create(notes, C, MAJOR, DIV_QUARTER, ARDCORE_DAC, true);
 
 It specifies whether or not the sequence should be randomized. When set to true, the notes of the sequence will be played in a random order. The value defaults to false (it will play them in the correct order).
 
@@ -61,17 +61,17 @@ A sequentially changing list of CV pitch values is of limited value by itself. T
 
 ### Slew
 
-	sequence->setslew(DecaySlew::create(0.90));
+	sequencer->setslew(DecaySlew::create(0.90));
 
 There are two slew controllers that will modify the pitch output. The `DecaySlew` uses an exponential decay similar to an RC network to slew the value from one pitch to the next. The input parameter is the time constant. The time constant values can be from 0.99 to 0.10 where the larger values are longer and smaller values are shorter. 
 
-	sequence->setslew(LinearSlew::create(25));
+	sequencer->setslew(LinearSlew::create(25));
 
 There is also a linear slew which is a simple linear path from one value to the next. The speed parameter is valid from 1 to 99 where smaller values are slower and larger values are faster. 
 
 ### Gate
 
-	sequence->setgate(Gate::create(ARDCORE_OUT_D0, 75));
+	sequencer->setgate(Gate::create(ARDCORE_OUT_D0, 75));
 
 The gate parameter adds another output to your sequence. It uses a digital output to trigger and ADSR, run a VCA directly, or any other use you may have. 
 
@@ -79,7 +79,7 @@ The first parameter is the digital output and the second value is the time in mi
 
 ### Envelope
 
-	sequence->seteg(ADSR::create(20, 40, 254, 1250, 1200, false, ARDCORE_DAC));
+	sequencer->seteg(ADSR::create(20, 40, 254, 1250, 1200, false, ARDCORE_DAC));
 
 This bit o code sets up yet another output for your sequence. This will generate CV corresponding to an ADSR envelope on the output ARDCORE_DAC.
 
