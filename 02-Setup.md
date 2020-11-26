@@ -28,8 +28,8 @@ Connect your computer to the Arduino’s programming port using a micro USB cabl
 
 > In the ‘b circuit, the Arduino is powered directly from the +12 bus. When the USB is connected and the +12 bus is not powered, the Arduino will get power from the USB bus. Unfortunately, the arduino will also place the USB power onto the +12 bus. This means that you’ll be powering all of your +12V modules with your USB’s +5V. For this reason, you should always disconnect the USB when your enclosure is powered down.
 
-[[/images/arduino-port.jpg|Arduino Port Configuration]]
+[[/images/arduino-port.png|Arduino Port Configuration]]
 
 When the Arduino is connected, you can select the port and board in the IDE menu Tools->Port and Tools->Board options.
 
-[[/images/arduino-board.jpg|Arduino Board Configuration]]
+[[/images/arduino-board.png|Arduino Board Configuration]]
