@@ -4,8 +4,6 @@
         * [FixedClock](#fixedclock)
         * [RandomTempoClock](#randomtempoclock)
         * [VariableClock](#variableclock)
-        * [JSON](#json-2)
-        * [C++](#c-2)
      * [Devices](#devices)
         * [ByteBeat](#bytebeat)
         * [CVNoteSequencer](#cvnotesequencer)
