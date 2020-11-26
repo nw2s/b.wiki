@@ -1,0 +1,3 @@
+Most of the demos so far are meant to be building blocks of a larger program that could be used to build a composition or architecture for tune generation. This is the first ‘big’ algorithm, meaning that you could easily fill up most or all of the available I/O with a single device.
+
+Let me say that I have a Turing Machine kit, but have not yet had a chance to build it. I have the Grayscale hybrid panel, the main kit, the pulses kit, and the voltages kit. Since the available time that one might classify as ‘free’ is extremely limited these days, I opted to adapt the Turing Machine theory to the nw2s::b platform to see how it worked out.
