@@ -22,3 +22,4 @@ The rest of the tutorials don’t require that you understand much in the way of
 
 You can connect to your ‘b using either Bluetooth or USB. USB is the easiest, so lets start with that. It will help get you oriented with the process, and is always available as a fallback for programming. The USB programming process is built into the hardware whereas the Bluetooth programming process is dependent on the nw2s::b code which may or may not be configured properly once you get to writing your own sketches.
 
+[[/images/DueSerialPorts.jpg|Serial Ports]]
