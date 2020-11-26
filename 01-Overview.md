@@ -42,6 +42,6 @@ To demonstrate the implementation of these principles, the following code shows 
 void loop() 
 {
 	EventManager::loop();
-}`
-
+}
+`
 For more specific examples, skip to [Tutorial](https://github.com/nw2s/b/wiki/03-Tutorial:-Clocks). For more details on how to get up and running, continue to [Setup](https://github.com/nw2s/b/wiki/02-Setup)
