@@ -8,7 +8,7 @@ To that end, I've followed a few design principles:
 * **Separation of concerns** - Each piece of the framework should have a well-defined job and do it well. 
 * **Declarative Syntax** - Device configuration and sketch setup should be as declarative as possible.
 
-To demonstrate the implementation of these principles, the following code shows how to set up a basic sketch that will create a clock that is slaved to the external clock port and creates a few divided trigger signals on the digital outputs. The code should be fairly easy to follow:
+To demonstrate the implementation of these principles, the following code shows how to set up a basic sketch that will create a fixed clockt and a simple note sequence on one of the analog outputs. The code should be fairly easy to follow. Almost all basic sketches would follow this convention: setup and loop.
 
 ```c++
 void setup()
