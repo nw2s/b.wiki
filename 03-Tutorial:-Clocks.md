@@ -287,4 +287,3 @@ This program demonstrates a Turing Machine clocked by an external source:
 }
 ```
 
-Some upcoming clock additions will be support for USB MIDI clocking and swing settings for some of the internal clocks.
