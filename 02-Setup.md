@@ -33,3 +33,17 @@ Connect your computer to the Arduino’s programming port using a micro USB cabl
 When the Arduino is connected, you can select the port and board in the IDE menu Tools->Port and Tools->Board options.
 
 [[/images/arduino-board.png|Arduino Board Configuration]]
+
+### Tuning and Testing
+
+If you are building a kit, you’ll want to run through the test process first. These tests will ensure that all of the features are working as they should and that the output levels are calibrated to a common set of references. The tuning process is outlined in Step 3 of the assembly instructions.
+
+### Uploading a sketch
+
+If you are testing out a new assembled unit, then you can now upload a sketch. One of the better candidates to start with is bAlanesqueDemo. It’s running a version of code not unlike some of the looped random voltage generators out there. And it’s got lots of blinky lights and good patchable points.
+
+[[/images/open-sketch.png|Opening a Sketch]]
+
+Then click the upload button and you should see the progress as the program is uploaded. (This screenshot is from a smaller test program)
+
+[[images/upload-sketch.png|Uploading a Sketch]]
