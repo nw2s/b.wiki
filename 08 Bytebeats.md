@@ -15,24 +15,24 @@ So anyway, If you want to add some of your own, I’ve created a little bit of a
 ```c++
 ByteBeat::ByteBeat(PinAudioOut pinout, PinAnalogIn samplerate, int algorithm, PinAnalogIn param1, PinAnalogIn param2, PinAnalogIn param3, int offset) : VCO(pinout, samplerate)
 {   
-    this-&gt;currentvalue = 0;
-    this-&gt;iterator = 0;
+    this->currentvalue = 0;
+    this->iterator = 0;
  
-    this-&gt;algorithm = algorithm;
-    this-&gt;param1 = param1;
-    this-&gt;param2 = param2;
-    this-&gt;param3 = param3;
-    this-&gt;offset = offset;
+    this->algorithm = algorithm;
+    this->param1 = param1;
+    this->param2 = param2;
+    this->param3 = param3;
+    this->offset = offset;
 }
  
  
 int ByteBeat::nextVCOSample()
 {
-    if (this-&gt;phaseindex == 0)
+    if (this->phaseindex == 0)
     {
-        int tp1 = analogReadmV(this-&gt;param1);
-        int tp2 = analogReadmV(this-&gt;param2);
-        int tp3 = analogReadmV(this-&gt;param3);   
+        int tp1 = analogReadmV(this->param1);
+        int tp2 = analogReadmV(this->param2);
+        int tp3 = analogReadmV(this->param3);   
  
         /* Really, these should be set by the input parameters, but they are very sensitive to specific values */
         unsigned int p1 = 2000;
@@ -43,9 +43,9 @@ int ByteBeat::nextVCOSample()
         // unsigned int p2 = 500;
         // unsigned int p3 = 1;
  
-        unsigned int t = this-&gt;iterator + this-&gt;offset;
+        unsigned int t = this->iterator + this->offset;
  
-        switch (this-&gt;algorithm)
+        switch (this->algorithm)
         {
             /* 
                 This is a demo of some bitcode oscillating kind of like the equation composer module. Many thanks for clone45 for most
@@ -54,17 +54,17 @@ int ByteBeat::nextVCOSample()
             */
             case 0:
                 /*  Filtered Triangles */
-                this-&gt;currentvalue = ((t % (512 - (t * 351) + 16)) ^ ((t &gt;&gt; (p1 &gt;&gt; 5)))) * (2 + (t &gt;&gt; 14) % 6) | ((t * p2) &amp; (t &gt;&gt; (p3 &gt;&gt; 5)));
+                this->currentvalue = ((t % (512 - (t * 351) + 16)) ^ ((t >> (p1 >> 5)))) * (2 + (t >> 14) % 6) | ((t * p2) &amp; (t >> (p3 >> 5)));
                 break;
  
             default:
-                this-&gt;currentvalue = t;
+                this->currentvalue = t;
         }
  
-        this-&gt;iterator++;
+        this->iterator++;
     }   
  
-    return this-&gt;currentvalue;
+    return this->currentvalue;
 }
 ```
 
