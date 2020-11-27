@@ -8,3 +8,4 @@ Hope they help!
 
 [download](https://web.archive.org/web/20171223104534/http://nw2s.net/download/http://nw2s.net/wp-content/uploads/2014/06/nw2s-b-notes-horizontal.pdf)
 
+[[/images/nw2s-b-notes-horizontal-thumb.png]]
