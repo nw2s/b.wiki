@@ -6,6 +6,18 @@ Hope they help!
 
 ## LANDSCAPE WITH GRID
 
-[download](https://web.archive.org/web/20171223104534/http://nw2s.net/download/http://nw2s.net/wp-content/uploads/2014/06/nw2s-b-notes-horizontal.pdf)
+[download](https://github.com/nw2s/b/wiki/images/nw2s-b-notes-horizontal.pdf)
 
 [[/images/nw2s-b-notes-horizontal-thumb.png]]
+
+## PORTRAIT WITH GRID
+
+[download](https://github.com/nw2s/b/wiki/images/nw2s-b-notes-vertical.pdf)
+
+[[/images/nw2s-b-notes-vertical-thumb.png]]
+
+## PORTRAIT WITHOUT GRID
+
+[download](https://github.com/nw2s/b/wiki/images/nw2s-b-notes-nogrid.pdf)
+
+[[/images/nw2s-b-notes-nogrid-thumb.png]]
